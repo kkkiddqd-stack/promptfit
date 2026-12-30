@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "PromptFit 메모리",
+  "version": "1.0.0",
+  "description": "PromptFit의 메모리 파트: 지난 작업과 사용자 습관을 이 컴퓨터에만 저장하고, 새 요청과 관련된 기억을 찾아 줌",
+  "minimum_chrome_version": "117",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "PromptFit 기억 관리" },
+  "options_page": "screens/manage.html",
+  "permissions": ["unlimitedStorage"],
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*", "https://claude.ai/*", "https://gemini.google.com/*"],
+    "js": ["connect/client.js"]
+  }]
+}
